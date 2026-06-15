@@ -222,6 +222,20 @@ function renderSkills(containerId) {
   `).join("");
 }
 
+function renderSkills(containerId) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+
+  grid.innerHTML = DATA.skills.map(s => `
+    <div class="skill-category">
+      <div class="skill-category-title">${s.category}</div>
+      <div class="skill-tags">
+        ${s.items.map(i => `<span class="skill-tag">${i}</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
 function renderEducation(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -242,20 +256,21 @@ function renderEducation(containerId) {
     </div>
   `).join("");
 
-  // Certifications
-  html += `
-    <div class="certifications-section">
-      <h4 class="cert-heading">Certifications</h4>
-      ${DATA.certifications.map(c => `
-        <div class="cert-group">
-          <div class="cert-provider">${c.provider}</div>
-          <ul class="cert-list">
-            ${c.items.map(i => `<li>${i}</li>`).join("")}
-          </ul>
-        </div>
-      `).join("")}
+  container.innerHTML = html;
+}
+
+function renderCertifications(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  let html = DATA.certifications.map(c => `
+    <div class="cert-group">
+      <div class="cert-provider">${c.provider}</div>
+      <ul class="cert-list">
+        ${c.items.map(i => `<li>${i}</li>`).join("")}
+      </ul>
     </div>
-  `;
+  `).join("");
 
   container.innerHTML = html;
 }
@@ -269,7 +284,8 @@ const sectionMap = {
   projects: "home-projects",
   experience: "home-experience",
   skills: "home-skills",
-  education: "home-education"
+  education: "home-education",
+  certifications: "home-certifications"
 };
 
 function switchHomePreview(target) {
@@ -289,10 +305,20 @@ function switchHomePreview(target) {
   });
 }
 
+function scrollToElementWithHeaderOffset(element) {
+  if (!element) return;
+  const header = document.getElementById("site-header");
+  const offset = header ? header.offsetHeight + 12 : 0;
+  const top = element.getBoundingClientRect().top + window.pageYOffset - offset;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+
 document.querySelectorAll("#home-nav .section-nav-link").forEach(link => {
   link.addEventListener("click", (e) => {
     e.preventDefault();
     switchHomePreview(link.dataset.target);
+    const previewEl = document.getElementById(sectionMap[link.dataset.target]);
+    scrollToElementWithHeaderOffset(previewEl);
   });
 });
 
@@ -309,14 +335,13 @@ document.querySelectorAll(".nav-link").forEach(link => {
     // If not "home", switch to that tab in the home page
     if (section !== "home" && sectionMap[section]) {
       switchHomePreview(section);
-      // Scroll to the preview area
       const previewEl = document.getElementById(sectionMap[section]);
-      if (previewEl) {
-        previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      scrollToElementWithHeaderOffset(previewEl);
     } else {
-      // Scroll to top
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // Navigate back to the landing page: hero + default projects preview
+      switchHomePreview("projects");
+      const homeSection = document.getElementById("home-section");
+      scrollToElementWithHeaderOffset(homeSection);
     }
   });
 });
@@ -331,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderExperience("experience-list-home");
   renderSkills("skills-grid-home");
   renderEducation("education-list-home");
+  renderCertifications("certifications-list-home");
 
   // Default: show projects
   switchHomePreview("projects");
