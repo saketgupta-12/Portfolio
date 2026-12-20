@@ -22,3 +22,4 @@ html.dark{color-scheme:dark;--bg:#151a17;--surface:#1d241f;--ink:#edf2ed;--muted
 .contact-actions{width:min(100%,360px);display:grid;grid-template-columns:1fr;gap:8px}.contact-actions .button-primary{width:100%;min-height:48px;justify-content:center}.visitor-count{display:flex;align-items:center;gap:8px}.visitor-count span{font:9px var(--mono);letter-spacing:.06em;color:var(--muted)}.visitor-count strong{font:600 13px var(--display);color:var(--green);font-variant-numeric:tabular-nums}.footer .copyright{font-size:10px;color:var(--muted)}
 @media(max-width:800px){.visitor-count{margin-left:auto}}
 @media(max-width:560px){.visitor-count{margin-left:0}.footer .copyright{order:5;width:100%}.footer-links{margin-left:auto}}
+.visitor-count>span:first-child{font:500 12px var(--mono);letter-spacing:.06em;color:var(--muted)}.visitor-count .counterapi{font:600 15px var(--display);color:var(--green);font-variant-numeric:tabular-nums}

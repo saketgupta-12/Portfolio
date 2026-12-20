@@ -205,16 +205,3 @@ window.addEventListener("resize", () => {
 }, { passive: true });
 renderScrollMath();
 
-async function updateVisitorCount() {
-  const count = byId("visitor-count");
-  try {
-    const response = await fetch("https://counterapi.com/api/saketgupta-portfolio/view/profile-visits?startNumber=80", { cache: "no-store" });
-    if (!response.ok) throw new Error("Visitor counter unavailable");
-    const result = await response.json();
-    if (Number.isFinite(Number(result.value))) count.textContent = Number(result.value).toLocaleString();
-  } catch {
-    // Keep the requested starting value visible if the public counter cannot be reached.
-  }
-}
-
-updateVisitorCount();
